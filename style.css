@@ -1,0 +1,315 @@
+/* ================= IMPORTACIÓN DE FUENTES ================= */
+/* Cormorant Garamond para títulos (Elegancia) y Montserrat para textos (Claridad) */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Montserrat:wght@300;400;500&display=swap');
+
+/* ================= VARIABLES DE COLOR ================= */
+:root {
+    --color-fondo: #FAFAFA;         /* Blanco roto muy sutil */
+    --color-texto: #333333;         /* Gris muy oscuro, más elegante que el negro puro */
+    --color-texto-suave: #666666;   /* Para subtítulos o párrafos secundarios */
+    --color-primario: #C5A880;      /* Dorado suave / Arena */
+    --color-primario-hover: #A88D66;/* Dorado un tono más oscuro */
+    --color-secundario: #EAE6DF;    /* Beige muy claro para fondos de secciones */
+    
+    --fuente-titulos: 'Cormorant Garamond', serif;
+    --fuente-textos: 'Montserrat', sans-serif;
+}
+
+/* ================= RESETEO BÁSICO ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth; /* Para que la navegación por anclas sea fluida */
+}
+
+body {
+    font-family: var(--fuente-textos);
+    color: var(--color-texto);
+    background-color: var(--color-fondo);
+    line-height: 1.6;
+}
+
+/* ================= TIPOGRAFÍA ================= */
+h1, h2, h3, h4 {
+    font-family: var(--fuente-titulos);
+    font-weight: 600;
+    color: var(--color-texto);
+}
+
+h1 { font-size: 3.5rem; line-height: 1.2; margin-bottom: 1rem; }
+h2 { font-size: 2.5rem; margin-bottom: 1rem; text-align: center; }
+h3 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+
+p { font-size: 0.95rem; font-weight: 300; margin-bottom: 1rem; }
+
+/* ================= ESTRUCTURA ================= */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 4rem 2rem;
+}
+
+/* ================= HEADER Y NAVEGACIÓN ================= */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 5%;
+    background-color: rgba(250, 250, 250, 0.95);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid var(--color-secundario);
+    backdrop-filter: blur(5px);
+}
+
+header .logo h2 {
+    margin-bottom: 0;
+    font-size: 1.8rem;
+    color: var(--color-primario);
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--color-texto);
+    font-size: 0.9rem;
+    font-weight: 400;
+    transition: color 0.3s ease;
+}
+
+nav a:hover {
+    color: var(--color-primario);
+}
+
+/* ================= BOTONES ================= */
+.btn-principal, .btn-secundario, .btn-reserva {
+    display: inline-block;
+    padding: 0.8rem 2rem;
+    text-decoration: none;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    border-radius: 6px; /* Ajustado para mayor elegancia */
+}
+
+.btn-principal {
+    background-color: var(--color-primario);
+    color: #fff;
+    border: 1px solid var(--color-primario);
+}
+
+.btn-principal:hover, .btn-reserva:hover {
+    background-color: var(--color-primario-hover);
+    border-color: var(--color-primario-hover);
+}
+
+.btn-secundario {
+    background-color: transparent;
+    color: var(--color-texto);
+    border: 1px solid var(--color-texto);
+}
+
+.btn-secundario:hover {
+    background-color: var(--color-texto);
+    color: #fff;
+}
+
+.btn-reserva {
+    background-color: var(--color-primario);
+    color: #fff;
+    padding: 0.6rem 1.5rem;
+}
+
+/* ================= HERO SECTION (Actualizada con imagen superior) ================= */
+.hero {
+    min-height: 100vh; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 120px 2rem 4rem 2rem; /* El padding superior compensa el header fijo */
+    background-color: var(--color-fondo);
+}
+
+.hero-content {
+    max-width: 900px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.hero-image-inline {
+    width: 100%;
+    max-width: 800px; 
+    height: auto;
+    max-height: 65vh; /* Evita que ocupe toda la pantalla de golpe si es muy alta */
+    object-fit: contain; /* Asegura que la imagen encaje perfectamente sin cortarse */
+    margin-bottom: 2.5rem; 
+    border-radius: 6px; /* Bordes suaves */
+    box-shadow: 0 20px 40px rgba(0,0,0,0.08); 
+}
+
+.hero-buttons {
+    margin-top: 2rem;
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+}
+
+/* ================= SERVICIOS (Tarjetas) ================= */
+.servicios {
+    background-color: #fff;
+}
+
+.subtitle {
+    text-align: center;
+    color: var(--color-texto-suave);
+    margin-bottom: 3rem;
+}
+
+.grid-servicios {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.servicio-card {
+    background-color: var(--color-fondo);
+    padding: 2rem;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid var(--color-secundario);
+    border-radius: 6px; /* Añadido para mantener la coherencia con los botones y la imagen principal */
+}
+
+.servicio-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+}
+
+.servicio-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover; /* Mantenemos cover aquí para que todas las tarjetas midan igual */
+    margin-bottom: 1.5rem;
+    border-radius: 4px;
+}
+
+.link-mas {
+    color: var(--color-primario);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* ================= SOBRE NOSOTROS ================= */
+.equipo {
+    background-color: var(--color-secundario);
+}
+
+.dos-columnas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+.equipo-texto h2 {
+    text-align: left;
+}
+
+.beneficios-lista {
+    list-style: none;
+    margin-top: 1.5rem;
+}
+
+.beneficios-lista li {
+    margin-bottom: 0.8rem;
+    font-weight: 400;
+}
+
+.equipo-imagen img {
+    width: 100%;
+    height: auto;
+    border-radius: 6px; /* Ajustado para coherencia */
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+}
+
+/* ================= FOOTER ================= */
+footer {
+    background-color: #222; /* Un gris casi negro da mucho contraste y elegancia al final */
+    color: #fff;
+    padding: 3rem 0;
+}
+
+.grid-footer {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    padding: 0 2rem 2rem 2rem;
+    border-bottom: 1px solid #444;
+}
+
+.grid-footer h3, .grid-footer h4 {
+    color: var(--color-primario);
+}
+
+footer p {
+    color: #ccc;
+}
+
+.footer-legal {
+    text-align: center;
+    padding-top: 2rem;
+    font-size: 0.8rem;
+}
+
+.footer-legal a {
+    color: #ccc;
+    text-decoration: none;
+    margin: 0 0.5rem;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        padding: 1rem;
+    }
+    
+    nav ul {
+        margin-top: 1rem;
+        gap: 1rem;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .dos-columnas {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    h1 { font-size: 2.5rem; }
+    
+    .hero-buttons {
+        flex-direction: column;
+    }
+    
+    .hero-image-inline {
+        margin-top: 2rem; /* Da un poco de respiro extra en móviles */
+    }
+}
